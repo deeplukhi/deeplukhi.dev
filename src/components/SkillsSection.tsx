@@ -2,24 +2,28 @@ import ScrollAnimation from "./ScrollAnimation";
 
 const skillCategories = [
   {
-    title: "programmingLanguages",
-    skills: ["C", "C++", "JavaScript", "Python"],
+    title: "languages",
+    skills: ["C", "C++", "JavaScript", "TypeScript", "Python"],
   },
   {
-    title: "backendDevelopment",
-    skills: ["Node.js", "Express.js", "MySQL", "PostgreSQL", "Prisma", "Django", "Django REST Framework"],
+    title: "frontend",
+    skills: ["React", "Tailwind CSS", "TanStack Start", "Monaco Editor", "Framer Motion"],
+  },
+  {
+    title: "backend",
+    skills: ["Node.js", "Express.js", "Django", "Django REST Framework", "Supabase", "Cloudflare Workers"],
+  },
+  {
+    title: "databases",
+    skills: ["PostgreSQL", "MySQL", "Prisma"],
   },
   {
     title: "coreConcepts",
-    skills: ["Data Structures & Algorithms", "Object Oriented Programming", "STL", "System Design Basics"],
+    skills: ["Data Structures & Algorithms", "Object Oriented Programming", "System Design Basics", "AI Integration"],
   },
   {
     title: "tools&Platforms",
-    skills: ["Git", "GitHub", "VS Code", "Linux (Basic)", "Docker", "Postman", "Swagger", "Grafana", "pytest"],
-  },
-  {
-    title: "other",
-    skills: ["Open Source Contribution", "Problem Solving", "Clean Code Architecture"],
+    skills: ["Git", "GitHub", "VS Code", "Docker", "Postman", "Linux"],
   },
 ];
 

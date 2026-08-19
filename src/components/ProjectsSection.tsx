@@ -3,6 +3,12 @@ import ScrollAnimation from "./ScrollAnimation";
 
 const projects = [
   {
+    title: "Rouletteal",
+    description: "AI-powered technical interview practice app — draw random questions, explain your approach via voice for AI feedback, code solutions in a Monaco editor, and track progress with streaks, heatmaps, and analytics.",
+    tags: ["React", "TypeScript", "TanStack Start", "Supabase", "Cloudflare Workers", "Monaco Editor", "AI", "Tailwind CSS"],
+    live: "https://rouletteal.prov1.workers.dev",
+  },
+  {
     title: "Route Optimizer",
     description: "Django REST API that calculates optimal, cost-effective fuel stops along a driving route using greedy sliding-window algorithm, geospatial matching, and OpenRouteService integration.",
     tags: ["Python", "Django", "Django REST Framework", "Geospatial", "Pandas", "Greedy Algorithm"],
