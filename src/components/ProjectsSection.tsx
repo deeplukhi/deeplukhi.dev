@@ -3,6 +3,12 @@ import ScrollAnimation from "./ScrollAnimation";
 
 const projects = [
   {
+    title: "Route Optimizer",
+    description: "Django REST API that calculates optimal, cost-effective fuel stops along a driving route using greedy sliding-window algorithm, geospatial matching, and OpenRouteService integration.",
+    tags: ["Python", "Django", "Django REST Framework", "Geospatial", "Pandas", "Greedy Algorithm"],
+    github: "https://github.com/deeplukhi/Route_optimizer",
+  },
+  {
     title: "SnippetVault",
     description: "Modern code snippet manager — Create, organize, search, and share code snippets with syntax highlighting, tags, collections, and dark mode.",
     tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Monaco Editor", "OAuth"],

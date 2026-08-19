@@ -3,11 +3,11 @@ import ScrollAnimation from "./ScrollAnimation";
 const skillCategories = [
   {
     title: "programmingLanguages",
-    skills: ["C", "C++", "JavaScript"],
+    skills: ["C", "C++", "JavaScript", "Python"],
   },
   {
     title: "backendDevelopment",
-    skills: ["Node.js", "Express.js", "MySQL", "PostgreSQL", "Prisma"],
+    skills: ["Node.js", "Express.js", "MySQL", "PostgreSQL", "Prisma", "Django", "Django REST Framework"],
   },
   {
     title: "coreConcepts",
@@ -15,7 +15,7 @@ const skillCategories = [
   },
   {
     title: "tools&Platforms",
-    skills: ["Git", "GitHub", "VS Code", "Linux (Basic)", "Docker", "Postman", "Swagger", "Grafana"],
+    skills: ["Git", "GitHub", "VS Code", "Linux (Basic)", "Docker", "Postman", "Swagger", "Grafana", "pytest"],
   },
   {
     title: "other",
