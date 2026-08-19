@@ -11,18 +11,18 @@ const allProjects = [
     live: "https://rouletteal.prov1.workers.dev",
   },
   {
-    title: "Route Optimizer",
-    description: "Django REST API that calculates optimal, cost-effective fuel stops along a driving route using greedy sliding-window algorithm, geospatial matching, and OpenRouteService integration.",
-    tags: ["Python", "Django", "Django REST Framework", "Geospatial", "Pandas", "Greedy Algorithm"],
-    github: "https://github.com/deeplukhi/Route_optimizer",
-  },
-  {
     title: "SnippetVault",
     description: "Modern code snippet manager — Create, organize, search, and share code snippets with syntax highlighting, tags, collections, and dark mode.",
     tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Monaco Editor", "OAuth"],
     github: "https://github.com/deeplukhi/Snippet-Manager-Frontend",
     githubBackend: "https://github.com/deeplukhi/Snippet-Manager-Backend",
     live: "https://snippetvault-v1.vercel.app/",
+  },
+  {
+    title: "Route Optimizer",
+    description: "Django REST API that calculates optimal, cost-effective fuel stops along a driving route using greedy sliding-window algorithm, geospatial matching, and OpenRouteService integration.",
+    tags: ["Python", "Django", "Django REST Framework", "Geospatial", "Pandas", "Greedy Algorithm"],
+    github: "https://github.com/deeplukhi/Route_optimizer",
   },
   {
     title: "ClipWise",
@@ -45,16 +45,16 @@ const allProjects = [
     github: "https://github.com/deeplukhi/Authentication-API",
   },
   {
-    title: "Flight Route Planner",
-    description: "Graph-based route finder implementing Dijkstra algorithm for cheapest & fastest routes with priority queue optimization and CLI interface.",
-    tags: ["C++", "Dijkstra", "Graph", "Algorithms"],
-    github: "https://github.com/deeplukhi/FlightRoutePlanner",
-  },
-  {
     title: "Social Recommendation Engine",
     description: "Graph-based recommendation system using BFS & collaborative filtering with adjacency list implementation and scalable recommendation logic.",
     tags: ["C++", "BFS", "Graph", "Recommendations"],
     github: "https://github.com/deeplukhi/Social-Recommendation-Engine",
+  },
+  {
+    title: "Flight Route Planner",
+    description: "Graph-based route finder implementing Dijkstra algorithm for cheapest & fastest routes with priority queue optimization and CLI interface.",
+    tags: ["C++", "Dijkstra", "Graph", "Algorithms"],
+    github: "https://github.com/deeplukhi/FlightRoutePlanner",
   },
   {
     title: "CLI Authentication System",
