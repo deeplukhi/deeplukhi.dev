@@ -7,10 +7,24 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Build artifacts
 node_modules
 dist
 dist-ssr
 *.local
+build_debug.txt
+build_log.txt
+
+# Vite temp files
+vite.config.ts.timestamp*
+
+# Skill system files
+skills-lock.json
+.agents/
+.claude/
+
+# Analysis/docs
+GIT-ANALYSIS-ALL.md
 
 # Editor directories and files
 .vscode/*
