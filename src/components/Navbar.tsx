@@ -1,72 +1,95 @@
-import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
-const navItems = [
-  { label: "home", hash: "#home" },
-  { label: "about", hash: "#about" },
-  { label: "projects", href: "/projects" },
-  { label: "experience", href: "/experience" },
-  { label: "skills", hash: "#skills" },
-  { label: "contact", hash: "#contact" },
+const navItems: {
+  label: string;
+  type: "anchor" | "page";
+  target: string;
+}[] = [
+  { label: "home", type: "anchor", target: "home" },
+  { label: "about", type: "anchor", target: "about" },
+  { label: "projects", type: "page", target: "/projects" },
+  { label: "experience", type: "page", target: "/experience" },
+  { label: "skills", type: "anchor", target: "skills" },
+  { label: "contact", type: "anchor", target: "contact" },
 ];
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(false);
+  const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === "/";
 
-  const getHref = (item: typeof navItems[number]) => {
-    if (item.href) return item.href;
-    return isHome ? item.hash : `/${item.hash}`;
+  const scrollToElem = (elementId: string) => {
+    const element = document.getElementById(elementId);
+    if (element !== null) {
+      window.scrollTo({
+        top: elementId === "home" ? 0 : element.offsetTop - 100,
+        left: 0,
+        behavior: "smooth",
+      });
+    }
   };
 
+  const handleNav = (item: (typeof navItems)[number]) => {
+    setMenuVisible(false);
+    if (item.type === "page") {
+      navigate(item.target);
+      return;
+    }
+    if (isHome) {
+      scrollToElem(item.target);
+      return;
+    }
+    navigate(`/?scroll=${item.target}`);
+    setTimeout(() => {
+      scrollToElem(item.target);
+    }, 300);
+  };
+
+  const closeMenuIfWideScreen = () => {
+    if (window.innerWidth > 600) {
+      setMenuVisible(false);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("resize", closeMenuIfWideScreen);
+    return () => {
+      window.removeEventListener("resize", closeMenuIfWideScreen);
+    };
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm pt-4">
-      <div className="container mx-auto px-6 py-2">
-        <div className="flex items-center justify-center relative">
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-16 md:gap-24">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={getHref(item)}
-                className="nav-link text-base  tracking-wider"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile Menu Button - Absolute Top Right */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden absolute top-5 right-6 p-2 z-50 text-foreground"
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border">
-            <div className="flex flex-col py-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={getHref(item)}
-                  className="nav-link px-6 py-3"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
+    <div id="navbarsection" className="navbar-section">
+      <div id="menuicon">
+        {menuVisible ? (
+          <X
+            size={42}
+            onClick={() => setMenuVisible(!menuVisible)}
+            id="menuiconimage"
+          />
+        ) : (
+          <Menu
+            size={42}
+            onClick={() => setMenuVisible(!menuVisible)}
+            id="menuiconimage"
+          />
         )}
       </div>
-    </nav>
+      <div className={`navbar ${menuVisible ? "menuopen" : ""}`}>
+        {navItems.map((item) => (
+          <a
+            key={item.label}
+            onClick={() => handleNav(item)}
+            className="navbar-link"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
   );
 };
 

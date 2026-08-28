@@ -206,6 +206,139 @@
   }
 }
 
+@layer components {
+  .navbar-section {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    z-index: 999;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5vw;
+    padding: 5vh;
+    background-color: #fff;
+    z-index: 999;
+  }
+
+  .navbar-link {
+    text-decoration: none;
+    color: #000;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+    font-size: 16px;
+  }
+
+  #menuicon {
+    z-index: 999;
+    display: none;
+  }
+
+  #menuiconimage {
+    cursor: pointer;
+  }
+
+  .menuopen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 600px) {
+    #menuicon {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      padding: 2vh;
+      background-color: #fff;
+    }
+
+    .navbar {
+      display: none;
+    }
+
+    .menuopen {
+      display: flex;
+      padding-top: 0px;
+      flex-direction: column;
+    }
+  }
+}
+
+@layer components {
+  .action-button {
+    font-size: 20px;
+  }
+
+  #viewresume {
+    border: 1px solid #000;
+    color: #000;
+    padding: 22px 60px;
+  }
+
+  #sayhello {
+    background-color: #000;
+    padding: 22px 80px;
+    color: #fff;
+  }
+
+  #actionbuttons {
+    margin: 6vh 0 2vh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 20px;
+  }
+
+  #actionbuttons > a {
+    text-decoration: none;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  #actionbuttons > a:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1200px) {
+    #viewresume {
+      padding: 20px 40px;
+      font-size: 18px;
+    }
+    #sayhello {
+      padding: 20px 60px;
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 800px) {
+    #viewresume {
+      padding: 18px 40px;
+    }
+    #sayhello {
+      padding: 18px 54px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #viewresume {
+      padding: 14px 26px;
+      font-size: 16px;
+    }
+    #sayhello {
+      padding: 14px 34px;
+      font-size: 16px;
+    }
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -226,6 +359,12 @@
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none;
+    }
+  }
+
 
 
   /* User requested Hero Animations */
@@ -236,7 +375,7 @@
   }
 
   .hero-name-highlight {
-    /* No specific style provided, assuming inherit or maybe primary color? Keeping neutral for now or maybe inverse if intended to be covered */
+    /* Marks the "HI" in LUKHI - inherits the hero name color */
     color: inherit;
   }
 
@@ -357,162 +496,6 @@
   opacity: 0.8;
   animation: glitch-effect-2 6.5s infinite;
 }
-
-@keyframes glitch-effect-1 {
-  0% {
-    clip-path: inset(20% 0 80% 0);
-    transform: translate(-2px, 1px);
-  }
-
-  5% {
-    clip-path: inset(60% 0 10% 0);
-    transform: translate(2px, -1px);
-  }
-
-  10% {
-    clip-path: inset(40% 0 50% 0);
-    transform: translate(-2px, 2px);
-  }
-
-  15% {
-    clip-path: inset(80% 0 5% 0);
-    transform: translate(2px, -2px);
-  }
-
-  20% {
-    clip-path: inset(10% 0 60% 0);
-    transform: translate(-1px, 2px);
-  }
-
-  25% {
-    clip-path: inset(50% 0 30% 0);
-    transform: translate(1px, -1px);
-  }
-
-  30% {
-    clip-path: inset(30% 0 40% 0);
-    transform: translate(-2px, 1px);
-  }
-
-  35% {
-    clip-path: inset(70% 0 20% 0);
-    transform: translate(2px, -2px);
-  }
-
-  40% {
-    clip-path: inset(15% 0 55% 0);
-    transform: translate(-1px, 2px);
-  }
-
-  45% {
-    clip-path: inset(55% 0 15% 0);
-    transform: translate(1px, -1px);
-  }
-
-  50% {
-    clip-path: inset(25% 0 35% 0);
-    transform: translate(-2px, 1px);
-  }
-
-  55% {
-    clip-path: inset(65% 0 25% 0);
-    transform: translate(2px, -2px);
-  }
-
-  60% {
-    clip-path: inset(10% 0 70% 0);
-    transform: translate(-1px, 2px);
-  }
-
-  65%,
-  100% {
-    clip-path: inset(50% 0 50% 0);
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-
-  /* Stop glitching after ~65% of 6.5s (approx 4s) or just keep going? 
-     The user wants it FOR 6-7 seconds. 
-     So I should keep animating until nearly 100%. */
-}
-
-@keyframes glitch-effect-2 {
-  0% {
-    clip-path: inset(10% 0 60% 0);
-    transform: translate(2px, -1px);
-  }
-
-  5% {
-    clip-path: inset(30% 0 20% 0);
-    transform: translate(-2px, 2px);
-  }
-
-  10% {
-    clip-path: inset(70% 0 10% 0);
-    transform: translate(2px, -2px);
-  }
-
-  15% {
-    clip-path: inset(20% 0 50% 0);
-    transform: translate(-1px, 1px);
-  }
-
-  20% {
-    clip-path: inset(60% 0 30% 0);
-    transform: translate(1px, -2px);
-  }
-
-  25% {
-    clip-path: inset(15% 0 75% 0);
-    transform: translate(-2px, 1px);
-  }
-
-  30% {
-    clip-path: inset(45% 0 25% 0);
-    transform: translate(2px, -1px);
-  }
-
-  35% {
-    clip-path: inset(80% 0 5% 0);
-    transform: translate(-1px, 2px);
-  }
-
-  40% {
-    clip-path: inset(35% 0 45% 0);
-    transform: translate(1px, -2px);
-  }
-
-  45% {
-    clip-path: inset(55% 0 15% 0);
-    transform: translate(-2px, 1px);
-  }
-
-  50% {
-    clip-path: inset(25% 0 65% 0);
-    transform: translate(2px, -1px);
-  }
-
-  55% {
-    clip-path: inset(65% 0 25% 0);
-    transform: translate(-1px, 2px);
-  }
-
-  60% {
-    clip-path: inset(40% 0 30% 0);
-    transform: translate(1px, -2px);
-  }
-
-  65%,
-  100% {
-    clip-path: inset(50% 0 50% 0);
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-}
-
-/* Adjust keyframes to run for full duration if needed.
-   Currently 65% of 6.5s is ~4.2s. 
-   Let's extend the noise to 90% */
 
 @keyframes glitch-effect-1 {
   0% {
