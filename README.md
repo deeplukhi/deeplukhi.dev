@@ -78,8 +78,8 @@ The site presents work experience, projects, education, achievements, technical 
 ### Installation
 
 ```bash
-git clone https://github.com/deeplukhi/deeplukhi-portfolio-v1.git
-cd deeplukhi-portfolio-v1
+git clone https://github.com/deeplukhi/deeplukhi.dev.git
+cd deeplukhi.dev
 npm install
 ```
 
